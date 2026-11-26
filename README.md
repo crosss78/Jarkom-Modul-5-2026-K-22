@@ -759,7 +759,7 @@ Fungsi `cek` melakukan `ping -c 2 -W 2` ke IP tujuan, lalu mencetak `[OK]` beser
 
 ![alt text](assets/2/test2-yui.png)
 
-- `ip -br a` di router lainnya (hasil `test2`):
+- `ip -br a` di router lainnya, menunjukkan IP setiap interface sesuai tabel VLSM:
 
   - Hikari
 
