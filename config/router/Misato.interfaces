@@ -1,0 +1,18 @@
+# Misato - K22 (router)
+auto lo
+iface lo inet loopback
+
+# gateway Switch-Cage
+auto eth0
+iface eth0 inet static
+    address 192.222.4.65
+    netmask 255.255.255.248
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# link ke Gendou
+auto eth1
+iface eth1 inet static
+    address 192.222.4.126
+    netmask 255.255.255.252
+    gateway 192.222.4.125
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf

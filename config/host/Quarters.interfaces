@@ -1,0 +1,10 @@
+# Quarters - K22
+auto lo
+iface lo inet loopback
+
+auto eth1
+iface eth1 inet static
+    address 192.222.0.2
+    netmask 255.255.254.0
+    gateway 192.222.0.1
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf

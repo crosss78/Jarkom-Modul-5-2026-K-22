@@ -1,0 +1,10 @@
+# Garden-Staff - K22
+auto lo
+iface lo inet loopback
+
+auto eth1
+iface eth1 inet static
+    address 192.222.4.2
+    netmask 255.255.255.224
+    gateway 192.222.4.1
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf

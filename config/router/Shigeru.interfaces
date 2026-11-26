@@ -1,0 +1,25 @@
+# Shigeru - K22 (router)
+auto lo
+iface lo inet loopback
+
+# link ke Makoto
+auto eth0
+iface eth0 inet static
+    address 192.222.4.169
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route replace 192.222.4.88/29 via 192.222.4.170
+
+# link ke Gendou
+auto eth1
+iface eth1 inet static
+    address 192.222.4.130
+    netmask 255.255.255.252
+    gateway 192.222.4.129
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# gateway Switch-Monolith
+auto eth2
+iface eth2 inet static
+    address 192.222.4.81
+    netmask 255.255.255.248

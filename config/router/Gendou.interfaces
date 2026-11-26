@@ -1,0 +1,80 @@
+# Gendou - K22 (router)
+auto lo
+iface lo inet loopback
+
+# link ke Yui
+auto eth1
+iface eth1 inet static
+    address 192.222.4.109
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route replace 192.222.0.0/23 via 192.222.4.110
+    up ip route replace 192.222.3.0/25 via 192.222.4.110
+    up ip route replace 192.222.4.0/27 via 192.222.4.110
+    up ip route replace 192.222.4.32/28 via 192.222.4.110
+    up ip route replace 192.222.4.140/30 via 192.222.4.110
+    up ip route replace 192.222.4.144/29 via 192.222.4.110
+
+# link ke Hikari
+auto eth2
+iface eth2 inet static
+    address 192.222.4.113
+    netmask 255.255.255.252
+    up ip route replace 192.222.2.0/24 via 192.222.4.114
+    up ip route replace 192.222.3.224/27 via 192.222.4.114
+    up ip route replace 192.222.4.152/30 via 192.222.4.114
+
+# link ke Asuka
+auto eth3
+iface eth3 inet static
+    address 192.222.4.117
+    netmask 255.255.255.252
+    up ip route replace 192.222.3.128/26 via 192.222.4.118
+    up ip route replace 192.222.4.48/29 via 192.222.4.118
+    up ip route replace 192.222.4.96/30 via 192.222.4.118
+    up ip route replace 192.222.4.156/30 via 192.222.4.118
+    up ip route replace 192.222.4.160/30 via 192.222.4.118
+
+# link ke Kaji
+auto eth4
+iface eth4 inet static
+    address 192.222.4.121
+    netmask 255.255.255.252
+    up ip route replace 192.222.4.100/30 via 192.222.4.122
+
+# link ke Misato
+auto eth5
+iface eth5 inet static
+    address 192.222.4.125
+    netmask 255.255.255.252
+    up ip route replace 192.222.4.64/29 via 192.222.4.126
+
+# link ke Shigeru
+auto eth6
+iface eth6 inet static
+    address 192.222.4.129
+    netmask 255.255.255.252
+    up ip route replace 192.222.4.80/28 via 192.222.4.130
+    up ip route replace 192.222.4.168/30 via 192.222.4.130
+
+# link ke Fuyutsuki
+auto eth8
+iface eth8 inet static
+    address 192.222.4.133
+    netmask 255.255.255.252
+    up ip route replace 192.222.4.56/29 via 192.222.4.134
+    up ip route replace 192.222.3.192/27 via 192.222.4.134
+    up ip route replace 192.222.4.72/29 via 192.222.4.134
+    up ip route replace 192.222.4.136/30 via 192.222.4.134
+    up ip route replace 192.222.4.164/30 via 192.222.4.134
+
+# gateway Switch-Cmd
+auto eth9
+iface eth9 inet static
+    address 192.222.4.105
+    netmask 255.255.255.252
+
+# ke NAT1 (DHCP)
+auto eth10
+iface eth10 inet dhcp
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf

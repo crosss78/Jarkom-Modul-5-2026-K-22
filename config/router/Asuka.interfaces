@@ -1,0 +1,32 @@
+# Asuka - K22 (router)
+auto lo
+iface lo inet loopback
+
+# link ke Kensuke
+auto eth0
+iface eth0 inet static
+    address 192.222.4.157
+    netmask 255.255.255.252
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up ip route replace 192.222.3.128/26 via 192.222.4.158
+
+# link ke Gendou
+auto eth1
+iface eth1 inet static
+    address 192.222.4.118
+    netmask 255.255.255.252
+    gateway 192.222.4.117
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# link ke Ritsuko
+auto eth2
+iface eth2 inet static
+    address 192.222.4.161
+    netmask 255.255.255.252
+    up ip route replace 192.222.4.48/29 via 192.222.4.162
+
+# gateway Switch-Archive
+auto eth3
+iface eth3 inet static
+    address 192.222.4.97
+    netmask 255.255.255.252

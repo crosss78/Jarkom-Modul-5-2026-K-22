@@ -1,0 +1,32 @@
+# Fuyutsuki - K22 (router)
+auto lo
+iface lo inet loopback
+
+# gateway Switch-Terminal
+auto eth0
+iface eth0 inet static
+    address 192.222.4.57
+    netmask 255.255.255.248
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# link ke Gendou
+auto eth1
+iface eth1 inet static
+    address 192.222.4.134
+    netmask 255.255.255.252
+    gateway 192.222.4.133
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# link ke Maya
+auto eth2
+iface eth2 inet static
+    address 192.222.4.165
+    netmask 255.255.255.252
+    up ip route replace 192.222.3.192/27 via 192.222.4.166
+
+# link ke Toji
+auto eth3
+iface eth3 inet static
+    address 192.222.4.137
+    netmask 255.255.255.252
+    up ip route replace 192.222.4.72/29 via 192.222.4.138

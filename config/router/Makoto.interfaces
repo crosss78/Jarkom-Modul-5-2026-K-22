@@ -1,0 +1,18 @@
+# Makoto - K22 (router)
+auto lo
+iface lo inet loopback
+
+# link ke Shigeru
+auto eth0
+iface eth0 inet static
+    address 192.222.4.170
+    netmask 255.255.255.252
+    gateway 192.222.4.169
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# gateway Switch-Radar
+auto eth1
+iface eth1 inet static
+    address 192.222.4.89
+    netmask 255.255.255.248

@@ -1,0 +1,10 @@
+# Sachiel - K22
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 192.222.3.130
+    netmask 255.255.255.192
+    gateway 192.222.3.129
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf

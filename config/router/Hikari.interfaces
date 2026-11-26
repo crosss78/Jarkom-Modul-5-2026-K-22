@@ -1,0 +1,25 @@
+# Hikari - K22 (router)
+auto lo
+iface lo inet loopback
+
+# link ke Gendou
+auto eth0
+iface eth0 inet static
+    address 192.222.4.114
+    netmask 255.255.255.252
+    gateway 192.222.4.113
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# gateway Switch-Comm
+auto eth1
+iface eth1 inet static
+    address 192.222.2.1
+    netmask 255.255.255.0
+
+# link ke Kaworu
+auto eth2
+iface eth2 inet static
+    address 192.222.4.153
+    netmask 255.255.255.252
+    up ip route replace 192.222.3.224/27 via 192.222.4.154

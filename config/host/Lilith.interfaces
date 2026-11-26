@@ -1,0 +1,10 @@
+# Lilith - K22
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+    address 192.222.4.74
+    netmask 255.255.255.248
+    gateway 192.222.4.73
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf

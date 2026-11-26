@@ -1,0 +1,18 @@
+# Ritsuko - K22 (router)
+auto lo
+iface lo inet loopback
+
+# link ke Asuka
+auto eth0
+iface eth0 inet static
+    address 192.222.4.162
+    netmask 255.255.255.252
+    gateway 192.222.4.161
+    up echo 1 > /proc/sys/net/ipv4/ip_forward
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
+
+# gateway Switch-Lab
+auto eth1
+iface eth1 inet static
+    address 192.222.4.49
+    netmask 255.255.255.248

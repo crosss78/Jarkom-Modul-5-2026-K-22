@@ -1,0 +1,10 @@
+# Dock-Crew - K22
+auto lo
+iface lo inet loopback
+
+auto eth1
+iface eth1 inet static
+    address 192.222.4.34
+    netmask 255.255.255.240
+    gateway 192.222.4.33
+    up echo nameserver 8.8.8.8 > /etc/resolv.conf
