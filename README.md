@@ -20,11 +20,6 @@ Topologi K22 di GNS3, lengkap dengan label interface di setiap kabel. Link antar
 
 ![alt text](assets/topologi/topologi-k22-label.png)
 
-Tiga kabel yang labelnya tertutup pada gambar di atas (Gendou–Asuka, Hikari–Kaworu, Toji–Switch-Dogma) diperjelas di gambar berikut:
-
-![alt text](assets/topologi/label-gendou-asuka-hikari-kaworu.png)
-![alt text](assets/topologi/label-toji-dogma.png)
-
 ### Struktur repository
 
 ```
@@ -32,8 +27,8 @@ Jarkom-Modul-5-2026-K-22/
 ├── README.md                 <- laporan ini
 ├── assets/                   <- screenshot bukti tiap soal (assets/<nomor soal>/...)
 ├── config/
-│   ├── router/<Router>.interfaces   <- isi "Edit network configuration" 17 router
-│   └── host/<Host>.interfaces       <- isi "Edit network configuration" 25 host
+│   ├── router/<Router>.interfaces   <- "Network configuration" 17 router
+│   └── host/<Host>.interfaces       <- "Network configuration" 25 host
 ├── scripts/
 │   ├── router/<nama>_backup.sh      <- script /root tiap router
 │   ├── host/<nama>_backup.sh        <- script /root tiap host
